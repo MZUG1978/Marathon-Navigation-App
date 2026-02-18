@@ -1,0 +1,20 @@
+{
+  "name": "Marathon Nav",
+  "short_name": "NavRun",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007AFF",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/007AFF/ffffff?text=Nav",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/007AFF/ffffff?text=Nav",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

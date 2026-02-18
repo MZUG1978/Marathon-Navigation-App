@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Marathon Nav</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <div id="controls">
+        <label for="file-input" class="btn primary">
+            📂 ルート読込 (GPX/KML)
+        </label>
+        <input type="file" id="file-input" accept=".gpx,.kml,.kmz" style="display: none;">
+        
+        <button id="btn-location" class="btn secondary">📍 現在地</button>
+        <button id="btn-info" class="btn secondary">ℹ️</button>
+    </div>
+
+    <div id="info-panel" class="hidden">
+        <h3>使い方</h3>
+        <p>1. <b>ルート読込</b>ボタンからGPXまたはKMLファイルを選択します。</p>
+        <p>2. 地図上にルートが表示されます。</p>
+        <p>3. <b>現在地</b>ボタンで自分の位置を表示・追跡します。</p>
+        <button id="btn-close-info">閉じる</button>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    
+    <!-- Leaflet Omnivore (for GPX/KML) -->
+    <script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-omnivore/v0.3.1/leaflet-omnivore.min.js'></script>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('SW Registered!', reg))
+                .catch(err => console.log('SW Error:', err));
+        }
+    </script>
+</body>
+</html>
